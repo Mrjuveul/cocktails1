@@ -1,0 +1,64 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mainFragment">
+
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="com.example.cocktailapp.ui.main.MainFragment"
+        android:label="Главная"
+        tools:layout="@layout/fragment_main">
+        <action
+            android:id="@+id/action_mainFragment_to_learningFragment"
+            app:destination="@id/learningFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_byIngredientsFragment"
+            app:destination="@id/byIngredientsFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_quizFragment"
+            app:destination="@id/quizFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_ingredientsListFragment"
+            app:destination="@id/ingredientsListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/learningFragment"
+        android:name="com.example.cocktailapp.ui.learning.LearningFragment"
+        android:label="Обучение"
+        tools:layout="@layout/fragment_learning" />
+
+    <fragment
+        android:id="@+id/byIngredientsFragment"
+        android:name="com.example.cocktailapp.ui.byingredients.ByIngredientsFragment"
+        android:label="Подбор по ингредиентам"
+        tools:layout="@layout/fragment_by_ingredients" />
+
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.example.cocktailapp.ui.quiz.QuizFragment"
+        android:label="Тест"
+        tools:layout="@layout/fragment_quiz">
+        <action
+            android:id="@+id/action_quizFragment_to_quizResultFragment"
+            app:destination="@id/quizResultFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizResultFragment"
+        android:name="com.example.cocktailapp.ui.quiz.QuizResultFragment"
+        android:label="Результат теста"
+        tools:layout="@layout/fragment_quiz_result">
+        <argument
+            android:name="cocktailId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ingredientsListFragment"
+        android:name="com.example.cocktailapp.ui.ingredients.IngredientsListFragment"
+        android:label="Список ингредиентов"
+        tools:layout="@layout/fragment_ingredients_list" />
+
+</navigation>
